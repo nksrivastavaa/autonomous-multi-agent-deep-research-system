@@ -1,38 +1,46 @@
-# Autonomous Multi-Agent Deep Research System
+# 🤖 Autonomous Multi-Agent Deep Research System
+
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-green?style=for-the-badge&logo=fastapi)
+![React](https://img.shields.io/badge/React-Frontend-blue?style=for-the-badge&logo=react)
+![FAISS](https://img.shields.io/badge/VectorDB-FAISS-orange?style=for-the-badge)
+![Redis](https://img.shields.io/badge/Memory-Redis-red?style=for-the-badge&logo=redis)
+![Docker](https://img.shields.io/badge/Container-Docker-blue?style=for-the-badge&logo=docker)
+
+---
+
+## 🎯 Overview
 
 A production-grade FastAPI + React project for deep research workflows: planning, parallel web/RAG retrieval, memory, synthesis, evaluation, streaming updates, and sources.
 
 The default configuration runs end-to-end with mocked LLM and web search plus local vector search, so you can start it without paid API keys. Add provider keys in `.env` to use OpenAI/SerpAPI.
 
-<img width="1600" height="869" alt="image" src="https://github.com/user-attachments/assets/244d98d5-034d-48ba-ab79-83ca3db82d59" />
-<img width="1600" height="869" alt="image" src="https://github.com/user-attachments/assets/d5d00050-41c3-467c-84cc-03e3b098631a" />
-<img width="1600" height="869" alt="image" src="https://github.com/user-attachments/assets/5b3a2ece-5b7d-4f05-9cf9-92aa8a9ee10c" />
-<img width="388" height="140" alt="image" src="https://github.com/user-attachments/assets/366fdbe8-b00e-4c6d-a175-22f74bc6bd64" />
-<img width="1600" height="868" alt="image" src="https://github.com/user-attachments/assets/5ca77389-fcdb-427e-ad75-fa0b1a0c3b91" />
-<img width="1600" height="510" alt="image" src="https://github.com/user-attachments/assets/bd32ef57-f539-44db-8f32-ca626e8df95f" />
+---
+
+## 📸 Demo
+
+![Demo1](https://github.com/user-attachments/assets/244d98d5-034d-48ba-ab79-83ca3db82d59)
+![Demo2](https://github.com/user-attachments/assets/d5d00050-41c3-467c-84cc-03e3b098631a)
+![Demo3](https://github.com/user-attachments/assets/5b3a2ece-5b7d-4f05-9cf9-92aa8a9ee10c)
+![Demo4](https://github.com/user-attachments/assets/366fdbe8-b00e-4c6d-a175-22f74bc6bd64)
+![Demo5](https://github.com/user-attachments/assets/5ca77389-fcdb-427e-ad75-fa0b1a0c3b91)
+![Demo6](https://github.com/user-attachments/assets/bd32ef57-f539-44db-8f32-ca626e8df95f)
 
 
-## Folder Structure
+---
 
-```text
-app/
-  api/
-  agents/
-  core/
-  embeddings/
-  evaluation/
-  executor/
-  llm/
-  memory/
-  orchestrator/
-  tools/
-  vectorstore/
-frontend/
-data/
-tests/
-```
+## 🧠 Core Capabilities
 
-## High-Level Design
+- 🧩 Multi-agent orchestration (Planner, Researcher, Retriever, Synthesizer)
+- ⚡ Parallel execution with `asyncio`
+- 🔍 Hybrid Retrieval (Web + FAISS + Memory)
+- 🧠 Short-term (Redis) + Long-term (Vector DB) memory
+- 📊 Evaluation metrics (latency, relevance, hallucination risk)
+- 📡 Streaming responses (SSE)
+- 🧪 Fully testable & modular architecture
+
+---
+
+## 🏗 High-Level Design
 
 ### System Architecture
 
@@ -73,7 +81,7 @@ tests/
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### Query Execution Flow
+### 🔄 Query Execution Flow
 
 ```text
 1. User submits query from React UI
@@ -105,7 +113,7 @@ tests/
 8. Response returns answer, sources, steps, and metrics
 ```
 
-### RAG And Memory Flow
+### 📚 RAG And Memory Flow
 
 ```text
 Document Upload
@@ -133,7 +141,7 @@ Conversation
       └── Long-term memory: past Q&A embedded into FAISS
 ```
 
-### Agent Responsibilities
+### 🤖 Agent Responsibilities
 
 ```text
 PlannerAgent
@@ -155,7 +163,7 @@ ResearchOrchestrator
   Controls the full workflow and owns async execution, memory writes, and metrics.
 ```
 
-## Detailed Project Structure
+## 🧩 Detailed Project Structure
 
 ```text
 .
@@ -225,7 +233,7 @@ ResearchOrchestrator
 └── PERSONAL_README.md
 ```
 
-## Setup
+## ⚙️ Setup
 
 ```bash
 cp .env.example .env
@@ -243,7 +251,7 @@ npm install
 
 If `npm` is not installed on Windows, you can run the React UI through Docker instead. See "Run the UI with Docker" below.
 
-## Run Locally
+## 🚀 Run Locally
 
 Start Redis if you want short-term memory persistence. Without Redis, the app falls back to in-process memory.
 
@@ -278,7 +286,7 @@ npm run dev
 
 Open `http://localhost:5173`.
 
-## Run the UI with Docker
+## ⚙️ Run the UI with Docker
 
 Use this when Node/npm is available through Docker but not installed on Windows.
 
@@ -336,14 +344,14 @@ taskkill /PID <actual_pid_from_netstat> /F
 
 Replace `<actual_pid_from_netstat>` with the number at the far right of the `LISTENING` row. Do not type the angle brackets literally.
 
-## Docker
+## 🐳 Docker
 
 ```bash
 cp .env.example .env
 docker compose up --build
 ```
 
-## Sample API Call
+## 🔌 Sample API Call
 
 ```bash
 curl -X POST http://localhost:8000/query ^
@@ -374,7 +382,7 @@ Invoke-RestMethod `
   -Body $body
 ```
 
-## Provider Configuration
+## ⚡ Provider Configuration
 
 - `LLM_PROVIDER=mock|openai|gemini|claude`
 - `EMBEDDING_PROVIDER=local|openai`
@@ -414,7 +422,7 @@ ANTHROPIC_API_KEY=your_api_key_here
 ANTHROPIC_MODEL=claude-sonnet-4-20250514
 ```
 
-## Evaluation
+## 📊 Evaluation
 
 Each response includes:
 
@@ -423,7 +431,7 @@ Each response includes:
 - context precision estimate
 - basic hallucination risk heuristic
 
-## Document Loading
+## 📄 Document Loading
 
 Use `POST /documents/load` with `multipart/form-data` and a `.txt` or `.pdf` file to add documents to long-term memory/RAG.
 
@@ -439,7 +447,7 @@ or:
 Based on the uploaded document, what are the key implementation recommendations?
 ```
 
-## Tests
+## 🧪 Tests
 
 ```bash
 pytest
