@@ -4,6 +4,14 @@ A production-grade FastAPI + React project for deep research workflows: planning
 
 The default configuration runs end-to-end with mocked LLM and web search plus local vector search, so you can start it without paid API keys. Add provider keys in `.env` to use OpenAI/SerpAPI.
 
+<img width="1600" height="869" alt="image" src="https://github.com/user-attachments/assets/244d98d5-034d-48ba-ab79-83ca3db82d59" />
+<img width="1600" height="869" alt="image" src="https://github.com/user-attachments/assets/d5d00050-41c3-467c-84cc-03e3b098631a" />
+<img width="1600" height="869" alt="image" src="https://github.com/user-attachments/assets/5b3a2ece-5b7d-4f05-9cf9-92aa8a9ee10c" />
+<img width="388" height="140" alt="image" src="https://github.com/user-attachments/assets/366fdbe8-b00e-4c6d-a175-22f74bc6bd64" />
+<img width="1600" height="868" alt="image" src="https://github.com/user-attachments/assets/5ca77389-fcdb-427e-ad75-fa0b1a0c3b91" />
+<img width="1600" height="510" alt="image" src="https://github.com/user-attachments/assets/bd32ef57-f539-44db-8f32-ca626e8df95f" />
+
+
 ## Folder Structure
 
 ```text
