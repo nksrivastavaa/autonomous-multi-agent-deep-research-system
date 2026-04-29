@@ -14,7 +14,6 @@ A production-grade FastAPI + React project for deep research workflows: planning
 
 The default configuration runs end-to-end with mocked LLM and web search plus local vector search, so you can start it without paid API keys. Add provider keys in `.env` to use OpenAI/SerpAPI.
 
----
 
 ## 📸 Demo
 
@@ -26,8 +25,6 @@ The default configuration runs end-to-end with mocked LLM and web search plus lo
 ![Demo6](https://github.com/user-attachments/assets/bd32ef57-f539-44db-8f32-ca626e8df95f)
 
 
----
-
 ## 🧠 Core Capabilities
 
 - 🧩 Multi-agent orchestration (Planner, Researcher, Retriever, Synthesizer)
@@ -38,7 +35,6 @@ The default configuration runs end-to-end with mocked LLM and web search plus lo
 - 📡 Streaming responses (SSE)
 - 🧪 Fully testable & modular architecture
 
----
 
 ## 🏗 High-Level Design
 
@@ -321,7 +317,7 @@ http://localhost:5173
 
 Do not run Windows paths such as `C:\Users\...` from inside the container shell. Mount the folder as shown above, then run commands from `/app`.
 
-## Port Already in Use
+### Port Already in Use?
 
 If startup fails with:
 
@@ -452,3 +448,7 @@ Based on the uploaded document, what are the key implementation recommendations?
 ```bash
 pytest
 ```
+
+## ⭐ Support
+
+If you like this project, give it a star ⭐
